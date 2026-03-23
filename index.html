@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZENITH | Premium E-Commerce Platform | Curated Shopping Experience</title>
+    <link rel="stylesheet" href="zenith_styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Lora:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <span class="brand-logo">Z</span>
+                <span class="brand-name">ZENITH</span>
+            </div>
+            
+            <div class="nav-search">
+                <input type="text" id="search-input" placeholder="Search products, brands, categories..." class="search-input">
+                <button class="search-icon">🔍</button>
+            </div>
+
+            <div class="nav-right">
+                <button class="nav-icon">❤️ <span class="badge">0</span></button>
+                <button class="nav-icon">👤</button>
+                <button class="nav-icon cart-icon">🛒 <span class="badge">0</span></button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Megamenu -->
+    <div class="megamenu">
+        <div class="megamenu-container">
+            <button class="megamenu-item active" data-category="all">All Products</button>
+            <button class="megamenu-item" data-category="electronics">Electronics</button>
+            <button class="megamenu-item" data-category="fashion">Fashion</button>
+            <button class="megamenu-item" data-category="home">Home & Living</button>
+            <button class="megamenu-item" data-category="books">Books & Media</button>
+            <button class="megamenu-item" data-category="beauty">Beauty & Personal</button>
+            <button class="megamenu-item" data-category="sports">Sports & Outdoor</button>
+        </div>
+    </div>
+
+    <!-- Hero Banner -->
+    <section class="hero-banner">
+        <div class="hero-content">
+            <h1>Discover Premium Products</h1>
+            <p>Curated selection of 10,000+ products from trusted brands worldwide</p>
+            <div class="hero-filters">
+                <select class="filter-select" id="price-filter">
+                    <option value="">All Price Ranges</option>
+                    <option value="0-1000">₹0 - ₹1,000</option>
+                    <option value="1000-5000">₹1,000 - ₹5,000</option>
+                    <option value="5000-20000">₹5,000 - ₹20,000</option>
+                    <option value="20000+">₹20,000+</option>
+                </select>
+                <select class="filter-select" id="rating-filter">
+                    <option value="">All Ratings</option>
+                    <option value="4.5">4.5+ Stars</option>
+                    <option value="4">4+ Stars</option>
+                    <option value="3.5">3.5+ Stars</option>
+                </select>
+                <select class="filter-select" id="sort-filter">
+                    <option value="relevance">Relevance</option>
+                    <option value="price-low">Price: Low to High</option>
+                    <option value="price-high">Price: High to Low</option>
+                    <option value="rating">Top Rated</option>
+                    <option value="newest">Newest</option>
+                </select>
+            </div>
+        </div>
+    </section>
+
+    <!-- Filters Sidebar & Products -->
+    <div class="main-container">
+        <aside class="filters-sidebar">
+            <div class="filter-section">
+                <h3 class="filter-title">Brand</h3>
+                <div class="filter-options">
+                    <label class="checkbox-filter">
+                        <input type="checkbox" value="apple" class="brand-filter"> Apple
+                    </label>
+                    <label class="checkbox-filter">
+                        <input type="checkbox" value="samsung" class="brand-filter"> Samsung
+                    </label>
+                    <label class="checkbox-filter">
+                        <input type="checkbox" value="nike" class="brand-filter"> Nike
+                    </label>
+                    <label class="checkbox-filter">
+                        <input type="checkbox" value="sony" class="brand-filter"> Sony
+                    </label>
+                    <label class="checkbox-filter">
+                        <input type="checkbox" value="dell" class="brand-filter"> Dell
+                    </label>
+                </div>
+            </div>
+
+            <div class="filter-section">
+                <h3 class="filter-title">Price Range</h3>
+                <input type="range" min="0" max="500000" value="500000" class="price-range-slider" id="price-slider">
+                <div class="price-display">
+                    <span>₹0</span> - <span id="price-value">₹500,000</span>
+                </div>
+            </div>
+
+            <div class="filter-section">
+                <h3 class="filter-title">Rating</h3>
+                <label class="checkbox-filter">
+                    <input type="checkbox" class="rating-filter" value="5"> ⭐⭐⭐⭐⭐ 5 Star
+                </label>
+                <label class="checkbox-filter">
+                    <input type="checkbox" class="rating-filter" value="4"> ⭐⭐⭐⭐ 4+ Star
+                </label>
+                <label class="checkbox-filter">
+                    <input type="checkbox" class="rating-filter" value="3"> ⭐⭐⭐ 3+ Star
+                </label>
+            </div>
+
+            <div class="filter-section">
+                <h3 class="filter-title">Availability</h3>
+                <label class="checkbox-filter">
+                    <input type="checkbox" class="availability-filter" value="in-stock"> In Stock
+                </label>
+                <label class="checkbox-filter">
+                    <input type="checkbox" class="availability-filter" value="upcoming"> Upcoming
+                </label>
+            </div>
+
+            <button class="filter-reset">Reset Filters</button>
+        </aside>
+
+        <main class="products-section">
+            <div class="products-header">
+                <h2>Featured Products</h2>
+                <div class="product-count">
+                    Showing <span id="count">0</span> products
+                </div>
+            </div>
+
+            <div class="products-grid" id="products-grid">
+                <!-- Products will be loaded here -->
+            </div>
+        </main>
+    </div>
+
+    <!-- Product Detail Modal -->
+    <div class="product-modal" id="product-modal">
+        <div class="modal-overlay"></div>
+        <div class="modal-content">
+            <button class="modal-close">✕</button>
+            
+            <div class="modal-body">
+                <div class="modal-images">
+                    <img id="modal-main-image" src="" alt="Product" class="main-image">
+                    <div class="image-thumbnails" id="image-thumbnails"></div>
+                </div>
+
+                <div class="modal-info">
+                    <div class="product-header">
+                        <h1 id="modal-title"></h1>
+                        <div class="product-meta">
+                            <span class="brand" id="modal-brand"></span>
+                            <span class="sku" id="modal-sku"></span>
+                        </div>
+                    </div>
+
+                    <div class="rating-section">
+                        <div class="rating-display">
+                            <span class="stars" id="modal-stars"></span>
+                            <span class="rating-number" id="modal-rating"></span>
+                            <span class="reviews-link" id="modal-reviews"></span>
+                        </div>
+                    </div>
+
+                    <div class="price-section">
+                        <div class="price-info">
+                            <span class="current-price" id="modal-current-price">₹0</span>
+                            <span class="original-price" id="modal-original-price">₹0</span>
+                            <span class="discount-badge" id="modal-discount">0% off</span>
+                        </div>
+                        <div class="stock-status" id="modal-stock">In Stock</div>
+                    </div>
+
+                    <div class="description-section">
+                        <h3>Product Description</h3>
+                        <p id="modal-description"></p>
+                    </div>
+
+                    <div class="specifications">
+                        <h3>Key Specifications</h3>
+                        <table class="specs-table" id="modal-specs"></table>
+                    </div>
+
+                    <div class="shipping-info">
+                        <h3>Shipping & Returns</h3>
+                        <p>✓ <span id="modal-shipping"></span></p>
+                        <p>✓ <span id="modal-returns"></span></p>
+                        <p>✓ <span id="modal-warranty"></span></p>
+                    </div>
+
+                    <div class="action-buttons">
+                        <button class="btn-primary" id="btn-add-cart">Add to Cart</button>
+                        <button class="btn-secondary" id="btn-wishlist">Add to Wishlist</button>
+                    </div>
+
+                    <div class="seller-info">
+                        <h3>Seller Information</h3>
+                        <div class="seller-details">
+                            <p><strong>Seller:</strong> <span id="modal-seller"></span></p>
+                            <p><strong>Seller Rating:</strong> <span id="modal-seller-rating"></span></p>
+                        </div>
+                    </div>
+
+                    <div class="reviews-section">
+                        <h3>Customer Reviews</h3>
+                        <div class="reviews-list" id="modal-reviews-list"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-section">
+                <h4>ZENITH</h4>
+                <p>Premium online shopping destination with 10,000+ products from trusted brands.</p>
+                <div class="footer-socials">
+                    <a href="#">Facebook</a> | <a href="#">Twitter</a> | <a href="#">Instagram</a>
+                </div>
+            </div>
+
+            <div class="footer-section">
+                <h4>Shop</h4>
+                <ul>
+                    <li><a href="#">Electronics</a></li>
+                    <li><a href="#">Fashion</a></li>
+                    <li><a href="#">Home & Living</a></li>
+                    <li><a href="#">Books</a></li>
+                    <li><a href="#">Beauty</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h4>Support</h4>
+                <ul>
+                    <li><a href="#">Contact Us</a></li>
+                    <li><a href="#">Shipping Info</a></li>
+                    <li><a href="#">Returns & Exchanges</a></li>
+                    <li><a href="#">FAQ</a></li>
+                    <li><a href="#">Track Order</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h4>Company</h4>
+                <ul>
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms of Service</a></li>
+                    <li><a href="#">Careers</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2024 ZENITH. All rights reserved. | Secure Shopping | Fast Shipping | Quality Guaranteed</p>
+        </div>
+    </footer>
+
+    <script src="zenith_script.js"></script>
+</body>
+</html>
